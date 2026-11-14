@@ -55,6 +55,17 @@ Semua kartu pembelajaran tata bahasa/kata WAJIB memakai format `<GCard>` atau `<
 ## 5. Standar Teknis & Lokasi File
 - Resolusi: **1080 × 1920 (9:16)**
 - Frame Rate: **30 FPS** (`FPS = 30` di `src/shared/theme.ts`)
-- Lokasi proyek: Selalu di `src/videos/<nama-video>/` dengan `kit.tsx`, `timing.ts`, dan folder `scenes/` — tiru `src/videos/te-shimau/`.
+- Lokasi proyek: Selalu di `src/videos/<nama-video>/` dengan `kit.tsx`, `props.tsx`, `timing.ts`, dan folder `scenes/` — salin fondasi `src/videos/apa-itu-bahasa-jepang/` (acuan utama sejak 2026-11-14; `te-shimau` tetap acuan gaya dasar).
 - Produk jadi: `out/renders/<CompositionId>.mp4`; frame uji: `out/stills/<slug>/`.
 - Komposisi di-registrasi di `src/Root.tsx`.
+
+---
+
+## 6. Ketukan per frasa & alur kerja (MANDATORY sejak 2026-11-14)
+
+- Setiap frasa VO punya satu ketukan visual tepat pada detik katanya; benda lama didorong keluar/tenggelam; angka yang
+  diucapkan digambar besar; kata benda jadi gambar di `Illo`; tidak ada diam > 2 detik (`SEVNQUEST.md` §16).
+- Teks Jepang selalu di kartu `Surface` berfurigana — **DILARANG** stiker teks ber-outline putih.
+- Kerjakan lima fase `SEVNQUEST.md` §17 berurutan: audio (`scripts/vo-words.py`) → `content/<slug>/beats.md` → fondasi →
+  babak → QA + render. Lihat still di setiap gerbang (`node scripts/stills.mjs`).
+- Panduan pemakaian lintas platform: `docs/TUTORIAL-VIDEO-BARU.md`.

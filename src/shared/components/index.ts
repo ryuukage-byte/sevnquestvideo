@@ -1,3 +1,4 @@
+export * from './AudioBed';
 export * from './Avatar';
 export * from './Background';
 export * from './Caption';
