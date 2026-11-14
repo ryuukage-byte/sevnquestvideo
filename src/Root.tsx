@@ -21,6 +21,8 @@ import {TOTAL_FRAMES as TOTAL_FRAMES_TEMPLATE} from './videos/_template/timing';
 import {AvatarShowcase} from './videos/_showcase/AvatarShowcase';
 import {MulaiDariManaVideo} from './videos/mulai-dari-mana/MulaiDariManaVideo';
 import {TOTAL_FRAMES as TOTAL_FRAMES_MULAIDARIMANA} from './videos/mulai-dari-mana/timing';
+import {ApaItuBahasaJepangVideo} from './videos/apa-itu-bahasa-jepang/ApaItuBahasaJepangVideo';
+import {TOTAL_FRAMES as TOTAL_FRAMES_APA_ITU} from './videos/apa-itu-bahasa-jepang/timing';
 import {NaiFormVideo} from './videos/nai-form/NaiFormVideo';
 import {TOTAL_FRAMES as TOTAL_FRAMES_NAI} from './videos/nai-form/timing';
 import {Explainer as GrammarFusionVideo} from './videos/grammar-fusion/Explainer';
@@ -230,6 +232,17 @@ export const RemotionRoot: React.FC = () => {
         width={W}
         height={H}
         defaultProps={{sfx: true, captions: true, voiceover: true}}
+      />
+
+      {/* Apa Itu Bahasa Jepang (seri dari nol, 159,16 dtk) */}
+      <Composition
+        id="SevnQuestApaItuBahasaJepang"
+        component={ApaItuBahasaJepangVideo}
+        durationInFrames={TOTAL_FRAMES_APA_ITU}
+        fps={FPS}
+        width={W}
+        height={H}
+        defaultProps={{captions: true, bgm: true, voiceover: true}}
       />
 
       {/* Mulai Dari Mana: tanpa subtitle (clean track) */}

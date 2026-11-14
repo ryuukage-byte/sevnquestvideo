@@ -13,6 +13,10 @@
 Implementasi acuan: `src/videos/te-shimau/`. Salin strukturnya, ganti isinya.
 Contoh frame: `docs/reference/t*.jpg`.
 
+> **Sejak 2026-11-14 acuan utama video materi adalah `src/videos/apa-itu-bahasa-jepang/`**
+> (render `out/renders/SevnQuestApaItuBahasaJepang.mp4`, dinilai pengguna sebagai standar). Fondasinya (`kit.tsx`,
+> `props.tsx`, `timing.ts`, `<Pascal>Video.tsx`, `scenes/index.ts`) disalin ke video baru; isinya mengikuti §16 dan §17.
+
 ---
 
 ## 1. Format
@@ -189,3 +193,50 @@ Penggantinya:
 3. Isi `timing.ts`: batas scene (detik), `ACTS`, subtitle, SFX.
 4. Daftarkan `SevnQuest<Pascal>` + `…Clean` di `src/Root.tsx`; simpan naskah di `content/<slug>/storyboard.md`.
 5. Periksa still di setiap scene dan setiap transisi sebelum render (`npm run still`), lalu `npm run render -- <Id>` untuk keduanya.
+
+## 16. Ketukan per frasa (wajib sejak 2026-11-14)
+
+Konsep dari pengguna, berlaku untuk **seluruh** video, bukan hanya pembuka. Acuan: `src/videos/apa-itu-bahasa-jepang/`.
+
+1. **Satu frasa VO = satu ketukan visual**, jatuh tepat pada detik katanya (dari `words.ts`, bukan perkiraan atau bagi rata).
+   Frasa = potongan antarkoma atau kata kunci di dalamnya.
+2. **Yang baru masuk, yang lama pergi.** Benda sebelumnya didorong keluar layar (`push`) atau tenggelam (`sink`). Tidak menumpuk,
+   tidak fade polos antaradegan.
+3. **Angka yang diucapkan jadi angka besar yang digambar** ("dari nol" → 0, "satu hal penting" → 1, "3 jenis huruf" → 3), masuk dengan `BOUNCY`.
+4. **Kata benda yang diucapkan jadi gambar** SVG di dalam `Illo` saat diucapkan. Daftar → satu benda per item, masing-masing
+   pada katanya; item pertama `rise`, berikutnya `fromBehind`.
+5. **Benda lahir dari motif.** Kosakata/kanji keluar dari Buku; "menyusun" → benda yang melayang tersusun jadi satu baris.
+   Motif yang sama dipakai lagi sampai rekap (§8: 2–3 motif).
+6. **Tidak ada rentang > 2 dtk tanpa gerak.** Benda yang digambar (Avatar dan kartu teks tidak dihitung) ada di layar
+   **≥ 80%** durasi di luar CTA.
+7. **Teks Jepang selalu di kartu `Surface`** (`LetterTile`, `WordBlock`, `TransCard`) dan berfurigana. Outline putih hanya untuk
+   benda yang digambar — kartu teks ber-outline putih ditolak pengguna ("jelek").
+8. **Babak bersambung.** Objek yang menyeberang dibekukan di `HANDOFF` (`timing.ts`): babak keluar menggambarnya hanya
+   sampai `t < at` dan tepat di posisi itu; babak masuk mulai `t >= at` dari posisi yang sama. Tidak ada layar kosong di batas babak.
+9. **Subtitle ≤ 2 baris**: potong baris naskah dengan ` | ` (≤ 60 karakter per potongan); setiap kata muncul pada detik
+   transkripnya lewat `alignWords`.
+
+Contoh pengguna (pembuka "Mau belajar bahasa Jepang dari nol…"): orang memegang buku + bendera Jepang → "dari nol" angka 0,
+item sebelumnya bergeser keluar → "belum tahu harus mulai dari mana?" ekspresi bingung → "Sebelum mulai menghafal" buku naik
+dari bawah → "kosakata" satu kata terbang keluar buku → "belajar kanji" beberapa kanji keluar buku → "menyusun kalimat" semua
+yang melayang tersusun → "ada satu hal penting" objek didorong pergi, angka 1 besar.
+
+## 17. Alur kerja produksi (sama untuk semua model)
+
+Lima fase dengan gerbang. **Jangan lompat fase**; fase berikutnya dimulai setelah gerbangnya lolos.
+
+| Fase | Hasil | Gerbang |
+|---|---|---|
+| **0. Audio** | VO di `public/audio/voice/<slug>.wav` + `-balanced.wav`; `python scripts/vo-words.py public/audio/voice/<slug>.wav src/videos/<slug>/words.ts` | `words.ts` ada; teks naskah sama dengan VO (tanya pengguna sekali bila ragu) |
+| **1. Rencana ketukan** | `content/<slug>/beats.md`: per babak, tabel `\| detik \| frasa \| ketukan \|` untuk **setiap** frasa VO; 2–3 motif; tabel `HANDOFF`; daftar benda per babak. Format = `content/apa-itu-bahasa-jepang/beats.md` | Setiap baris naskah punya ketukan; tidak ada celah > 2 dtk; setiap angka/kata benda/daftar punya benda |
+| **2. Fondasi** | Salin dari `apa-itu-bahasa-jepang`: `kit.tsx`, `props.tsx`, `timing.ts` (ganti `LINES`/`ACTS`/`HANDOFF`/`SFX_CUES`), `<Pascal>Video.tsx`, `scenes/index.ts`; babak sebagai kerangka; daftar di `Root.tsx` | `npx tsc --noEmit` bersih; still di setiap detik `HANDOFF` ±0,1 dtk |
+| **3. Babak** | `scenes/Act<N>_<Nama>.tsx` per babak; benda khusus babak ditulis di file babaknya (SVG di `Illo`, `Shine`, garis `INK` 3 px, token `C`) | Still (skala 0,4) di setiap detik ketukan; tidak ada tumpang-tindih/terpotong; serah-terima tepat |
+| **4. QA + render** | `SFX_CUES` (±20–25, jarak ≥ 0,4 dtk, hanya ketukan penting); still skala 1 di tengah setiap baris subtitle + setiap `HANDOFF` + setiap ketukan; perbaikan; `npm run render -- SevnQuest<Pascal>` | Checklist AGENTS.md lolos; ffmpeg: durasi = VO, 1080×1920, 30 fps, ada audio |
+
+Still banyak sekaligus: `node scripts/stills.mjs <Id> <slug> <prefix> <skala> <detik…>` (awali `f` untuk frame mentah).
+
+**Mode orkestra** (bila model punya subagen): audit (baca saja) → fondasi (satu agen) → satu agen per babak secara paralel
+(masing-masing **hanya** file babaknya; tidak menyentuh `kit.tsx`/`props.tsx`/`timing.ts`; permintaan SFX lewat laporan) →
+satu agen QA yang boleh menyentuh semua file video. Orkestrator menulis `beats.md`, memilih SFX, dan **melihat still sendiri**
+di setiap tahap sebelum lanjut. **Mode tunggal** (tanpa subagen): kerjakan fase yang sama berurutan, satu babak selesai
+(gerbang lolos) sebelum babak berikutnya.

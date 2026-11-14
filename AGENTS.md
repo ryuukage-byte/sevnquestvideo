@@ -6,8 +6,10 @@ Tujuan aturan ini: siapa pun yang mengerjakan — AI mana pun — menghasilkan v
 ## Urutan baca (wajib, sebelum menulis kode)
 
 1. **[SEVNQUEST.md](SEVNQUEST.md)** — gaya baku: background, warna, font, kartu jahitan, karakter, subtitle, CTA, larangan. Ini sumber kebenaran; jika dokumen lain bertentangan, SEVNQUEST.md yang berlaku.
-2. **`src/videos/te-shimau/`** — implementasi acuan. Strukturnya yang ditiru.
-3. Storyboard dari pengguna — menentukan isi, timing, dan tema motion.
+2. **`src/videos/apa-itu-bahasa-jepang/`** — implementasi acuan sejak 2026-11-14 (fondasi `kit.tsx`/`props.tsx`/`timing.ts`,
+   babak per file, `HANDOFF`). `src/videos/te-shimau/` tetap acuan gaya dasar.
+3. **SEVNQUEST.md §16 dan §17** — ketukan per frasa dan alur kerja lima fase. Wajib diikuti, model apa pun.
+4. Storyboard dari pengguna — menentukan isi, timing, dan tema motion.
 
 ## Peta folder
 
@@ -47,6 +49,10 @@ Kode lama di `src/animation`, `src/components`, `src/compositions`, `src/scenes`
 - [ ] Tidak ada pil label; CTA sesuai SEVNQUEST.md §11
 - [ ] Dua render selesai: `npm run render -- SevnQuest<Pascal>` dan `…Clean`, durasi video = durasi VO
 - [ ] Laporkan dengan jujur hal yang tidak bisa diverifikasi (mis. tampilan fitur produk yang sebenarnya)
+- [ ] `content/<slug>/beats.md` ada dan setiap frasa VO punya ketukan; still membuktikan ketukan jatuh pada katanya (SEVNQUEST.md §16)
+- [ ] Tidak ada rentang > 2 dtk tanpa gerak; benda yang digambar ≥ 80% durasi di luar CTA; tidak ada kartu teks ber-outline putih
+- [ ] Still di setiap detik `HANDOFF` ±0,1 dtk: tidak ada layar kosong, lompatan, atau objek ganda di batas babak
+- [ ] Subtitle maksimal 2 baris di seluruh video
 
 ## Perintah
 
@@ -60,4 +66,16 @@ npm run render -- SevnQuestTeShimau
 
 ```bash
 npm run still -- SevnQuestTeShimau out/stills/te-shimau/f300.png --frame=300
+```
+
+Banyak still sekaligus (bundle sekali; detik narasi, atau `f<frame>`):
+
+```bash
+node scripts/stills.mjs SevnQuestApaItuBahasaJepang apa-itu-bahasa-jepang qa 1 0.5 9.06 29.2 29.4 f4773
+```
+
+Waktu per kata dari VO (fase 0, butuh `pip install faster-whisper numpy`):
+
+```bash
+python scripts/vo-words.py public/audio/voice/<slug>.wav src/videos/<slug>/words.ts
 ```
